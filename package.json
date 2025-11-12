@@ -1,0 +1,8 @@
+{
+  "name": "aol-bookmarks",
+  "version": "1.0.0",
+  "description": "AOL-style bookmark manager",
+  "dependencies": {
+    "node-fetch": "^2.6.7"
+  }
+}

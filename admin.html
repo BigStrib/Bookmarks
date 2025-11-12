@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Bookmarks</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-left">
+                <a href="index.html" class="back-btn" title="Back to Bookmarks">
+                    <i class="fas fa-arrow-left"></i>
+                </a>
+                <h1>Manage</h1>
+            </div>
+        </header>
+        
+        <div class="content">
+            <div id="alert-container"></div>
+            
+            <!-- Add Bookmark Section -->
+            <section class="card">
+                <div class="card-header">
+                    <i class="fas fa-plus-circle"></i>
+                    <h2>Add Bookmark</h2>
+                </div>
+                <form id="bookmark-form">
+                    <div class="form-group">
+                        <label><i class="fas fa-folder"></i> Folder</label>
+                        <select id="folder-select" required>
+                            <option value="">Loading...</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label><i class="fas fa-tag"></i> Name</label>
+                        <input type="text" id="bookmark-name" placeholder="GitHub" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label><i class="fas fa-link"></i> URL</label>
+                        <input type="url" id="bookmark-url" placeholder="https://github.com" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label><i class="fas fa-align-left"></i> Description <span class="optional">(optional)</span></label>
+                        <input type="text" id="bookmark-description" placeholder="Code hosting platform">
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary" id="submit-btn">
+                            <i class="fas fa-plus"></i> Add Bookmark
+                        </button>
+                        <button type="button" class="btn btn-secondary" onclick="document.getElementById('bookmark-form').reset()">
+                            <i class="fas fa-times"></i> Clear
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Create Folder Section -->
+            <section class="card">
+                <div class="card-header">
+                    <i class="fas fa-folder-plus"></i>
+                    <h2>Create Folder</h2>
+                </div>
+                <form id="folder-form">
+                    <div class="form-group">
+                        <label><i class="fas fa-tag"></i> Folder Name</label>
+                        <input type="text" id="folder-name" placeholder="Web Tools" required>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary" id="folder-submit-btn">
+                            <i class="fas fa-plus"></i> Create Folder
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Current Bookmarks Section -->
+            <section class="card">
+                <div class="card-header">
+                    <i class="fas fa-list"></i>
+                    <h2>Current Bookmarks</h2>
+                </div>
+                <div id="current-bookmarks"></div>
+            </section>
+        </div>
+        
+        <footer class="footer">
+            <i class="fas fa-shield-alt"></i> Secure
+        </footer>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>
